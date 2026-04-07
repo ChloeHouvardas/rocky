@@ -1,0 +1,30 @@
+{
+  "name": "rocky",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@react-three/drei": "9.122.0",
+    "@react-three/fiber": "8.18.0",
+    "framer-motion": "11.18.2",
+    "next": "14.2.35",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.164.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.39",
+    "@types/react": "18.3.28",
+    "@types/react-dom": "18.3.7",
+    "@types/three": "0.164.0",
+    "eslint": "8.57.1",
+    "eslint-config-next": "14.2.35",
+    "raw-loader": "4.0.2",
+    "typescript": "5.9.3"
+  }
+}
