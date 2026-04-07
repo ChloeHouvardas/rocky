@@ -31,7 +31,7 @@ export default function Atmosphere({
   );
 
   return (
-    <mesh renderOrder={2}>
+    <mesh renderOrder={2} raycast={() => null}>
       <sphereGeometry args={[planetRadius * 1.12, 32, 32]} />
       <shaderMaterial
         ref={materialRef}

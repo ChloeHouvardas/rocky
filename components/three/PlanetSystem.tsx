@@ -6,7 +6,13 @@ import * as THREE from 'three';
 import { PLANETS } from '@/data/planets';
 import Planet from './Planet';
 
-export default function PlanetSystem() {
+interface PlanetSystemProps {
+  onPlanetClick: (worldPosition: THREE.Vector3, planetId: string) => void;
+}
+
+const _worldPos = new THREE.Vector3();
+
+export default function PlanetSystem({ onPlanetClick }: PlanetSystemProps) {
   const groupRefs = useRef<(THREE.Group | null)[]>(
     PLANETS.map(() => null)
   );
@@ -42,7 +48,13 @@ export default function PlanetSystem() {
           ref={(el) => { groupRefs.current[i] = el; }}
           position={config.basePosition}
         >
-          <Planet config={config} />
+          <Planet
+            config={config}
+            onPointerDown={() => {
+              groupRefs.current[i]?.getWorldPosition(_worldPos);
+              onPlanetClick(_worldPos.clone(), config.id);
+            }}
+          />
         </group>
       ))}
     </>

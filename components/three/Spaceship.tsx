@@ -4,23 +4,48 @@ import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
-const SHIP_COLOR = new THREE.Color(0x8899bb);
-const COCKPIT_COLOR = new THREE.Color(0x44aadd);
-const ENGINE_COLOR = new THREE.Color(0x223344);
+// Module-level constants — avoids allocating new Color objects inside useFrame
+const GLOW_IDLE  = new THREE.Color('#ff6030');
+const GLOW_WARP  = new THREE.Color('#aaccff');
+const _glowColor = new THREE.Color();
 
-export default function Spaceship() {
+const SHIP_COLOR    = new THREE.Color(0x8899bb);
+const COCKPIT_COLOR = new THREE.Color(0x44aadd);
+const ENGINE_COLOR  = new THREE.Color(0x223344);
+
+interface SpaceshipProps {
+  warpProgressRef: React.MutableRefObject<number>;
+}
+
+export default function Spaceship({ warpProgressRef }: SpaceshipProps) {
   const groupRef = useRef<THREE.Group>(null);
-  const glowRef = useRef<THREE.PointLight>(null);
+  const glowRef  = useRef<THREE.PointLight>(null);
 
   useFrame((state) => {
-    const t = state.clock.elapsedTime;
+    const t  = state.clock.elapsedTime;
+    const wp = warpProgressRef.current; // 0 = idle, 1 = full warp
+
     if (groupRef.current) {
-      groupRef.current.position.y = -2.5 + Math.sin(t * 0.8) * 0.12;
-      groupRef.current.rotation.z = Math.sin(t * 0.5) * 0.04;
-      groupRef.current.rotation.x = Math.sin(t * 0.3) * 0.015;
+      // Idle amplitudes shrink to zero at full warp
+      const bobAmp   = 0.12 * (1 - wp);
+      const rollAmp  = 0.04 * (1 - wp);
+      const pitchAmp = 0.015 * (1 - wp);
+
+      groupRef.current.position.y = -2.5 + Math.sin(t * 0.8) * bobAmp;
+      groupRef.current.rotation.z = Math.sin(t * 0.5) * rollAmp;
+
+      // X rotation blends from idle pitch noise → forward tilt (-0.4 rad) during warp
+      const idlePitch = Math.sin(t * 0.3) * pitchAmp;
+      groupRef.current.rotation.x = idlePitch + (-0.4 - idlePitch) * wp;
     }
+
     if (glowRef.current) {
-      glowRef.current.intensity = 0.8 + Math.sin(t * 3.0) * 0.4;
+      const idleIntensity = 0.8 + Math.sin(t * 3.0) * 0.4;
+      glowRef.current.intensity = idleIntensity + (4.0 - idleIntensity) * wp;
+
+      // Color shifts from orange → blue-white during warp
+      _glowColor.lerpColors(GLOW_IDLE, GLOW_WARP, wp);
+      glowRef.current.color.copy(_glowColor);
     }
   });
 

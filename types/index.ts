@@ -1,3 +1,12 @@
+import type * as THREE from 'three';
+
+export type WarpState = 'IDLE' | 'WARPING' | 'ARRIVING' | 'ORBITING';
+
+export interface WarpTarget {
+  planetId: string;
+  worldPosition: THREE.Vector3;
+}
+
 export interface PlanetUniforms {
   uColorA: [number, number, number];
   uColorB: [number, number, number];

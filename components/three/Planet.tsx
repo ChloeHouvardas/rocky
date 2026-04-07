@@ -2,6 +2,7 @@
 
 import { useRef, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
+import type { ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { PlanetConfig } from '@/types';
 import Atmosphere from './Atmosphere';
@@ -13,9 +14,10 @@ const LIGHT_DIRECTION = new THREE.Vector3(0.6, 0.4, 1.0).normalize();
 
 interface PlanetProps {
   config: PlanetConfig;
+  onPointerDown?: (e: ThreeEvent<PointerEvent>) => void;
 }
 
-export default function Planet({ config }: PlanetProps) {
+export default function Planet({ config, onPointerDown }: PlanetProps) {
   const materialRef = useRef<THREE.ShaderMaterial>(null);
   const { shaderUniforms: su } = config;
 
@@ -45,7 +47,7 @@ export default function Planet({ config }: PlanetProps) {
 
   return (
     <>
-      <mesh renderOrder={config.renderOrder ?? 1}>
+      <mesh renderOrder={config.renderOrder ?? 1} onPointerDown={onPointerDown}>
         <sphereGeometry args={[config.radius, config.segments, config.segments]} />
         <shaderMaterial
           ref={materialRef}

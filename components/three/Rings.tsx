@@ -33,7 +33,7 @@ export default function Rings({ innerRadius, outerRadius, color }: RingsProps) {
   });
 
   return (
-    <mesh rotation={[-Math.PI / 2, 0, 0]} renderOrder={0}>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} renderOrder={0} raycast={() => null}>
       <ringGeometry args={[innerRadius, outerRadius, 128]} />
       <shaderMaterial
         ref={materialRef}
