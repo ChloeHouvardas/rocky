@@ -11,7 +11,7 @@ export const PLANETS: PlanetConfig[] = [
     orbitPhaseOffset: 0.0,
     orbitTilt: 0.15,
     rotationSpeed: 0.08,
-    basePosition: [-4.5, 1.2, -8],
+    basePosition: [7.5, 3, -14],
     shaderUniforms: {
       uColorA: [0.22, 0.04, 0.35],
       uColorB: [0.45, 0.10, 0.60],
@@ -44,7 +44,7 @@ export const PLANETS: PlanetConfig[] = [
     orbitPhaseOffset: 1.26,
     orbitTilt: 0.05,
     rotationSpeed: 0.12,
-    basePosition: [3.0, 0.5, -6],
+    basePosition: [2, -3.5, -7],
     shaderUniforms: {
       uColorA: [0.02, 0.45, 0.55],
       uColorB: [0.05, 0.70, 0.80],
@@ -74,7 +74,7 @@ export const PLANETS: PlanetConfig[] = [
     orbitPhaseOffset: 2.51,
     orbitTilt: 0.30,
     rotationSpeed: 0.06,
-    basePosition: [1.5, -1.8, -4],
+    basePosition: [-5, 4, -10.5],
     shaderUniforms: {
       uColorA: [0.45, 0.08, 0.02],
       uColorB: [0.75, 0.22, 0.04],
@@ -101,7 +101,7 @@ export const PLANETS: PlanetConfig[] = [
     orbitPhaseOffset: 3.77,
     orbitTilt: 0.10,
     rotationSpeed: 0.10,
-    basePosition: [-2.0, 2.5, -9],
+    basePosition: [-6, -3, -18],
     shaderUniforms: {
       uColorA: [0.68, 0.82, 0.95],
       uColorB: [0.88, 0.94, 1.00],
@@ -131,7 +131,7 @@ export const PLANETS: PlanetConfig[] = [
     orbitPhaseOffset: 5.03,
     orbitTilt: 0.45,
     rotationSpeed: 0.04,
-    basePosition: [4.5, -0.8, -5],
+    basePosition: [2.5, 2, -21],
     shaderUniforms: {
       uColorA: [0.12, 0.12, 0.13],
       uColorB: [0.30, 0.30, 0.32],
